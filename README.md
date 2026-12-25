@@ -58,7 +58,7 @@ archetypes/          templates for new content
 
 ## Configuration
 
-`hugo.toml` → `[params.company]` (email, phone, LinkedIn) and `[params.qualification]` (CCNA holder, verification link,
+`hugo.toml` → `[params.company]` (legal name, address, tax numbers, email, phone, LinkedIn) and `[params.qualification]` (CCNA holder, verification link,
 validity). Empty values show a visible placeholder or are hidden.
 
 ## Netlify deployment
@@ -100,12 +100,10 @@ privacy policy.
 
 ## Before launch
 
-- [ ] Fill `[params.company]` and `[params.qualification]` in `hugo.toml`
-- [ ] Replace the footer legal placeholder (`legalPlaceholder` in `i18n/*.toml`)
-- [ ] Complete both privacy policies and have them legally reviewed
-- [ ] Confirm every service and technology listed is actually offered
-- [ ] Review all copy
-- [ ] Set the domain, enable form detection and email notification, test the form
+- [ ] Have the privacy policies legally reviewed; confirm the 12-month retention period
+- [ ] Optionally add LinkedIn and the CCNA verification link in `hugo.toml`
+- [ ] Confirm every service and technology listed is offered
+- [ ] Point `www.veritas-software.rs` to Netlify, enable form detection and email notification, test the form
 - [ ] Run Lighthouse on the deployed site
 
 ## Troubleshooting

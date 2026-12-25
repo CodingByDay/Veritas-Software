@@ -2,7 +2,7 @@
 title: "Cybersecurity & Penetration Testing"
 slug: "cybersecurity"
 description: "Web application and network security assessments and authorised penetration testing within an agreed scope."
-weight: 5
+weight: 7
 icon: "shield"
 formValue: "security"
 lead: "Find vulnerabilities, understand the real risk and get clear remediation recommendations."

@@ -2,7 +2,7 @@
 title: "Razvoj web aplikacija"
 slug: "web-aplikacije"
 description: "Moderne web aplikacije, portali i administrativni sistemi dostupni sa svih uređaja."
-weight: 3
+weight: 5
 icon: "window"
 formValue: "web"
 lead: "Web aplikacije koje su pregledne na računaru i telefonu i povezane sa vašim podacima."

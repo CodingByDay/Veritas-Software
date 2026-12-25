@@ -3,11 +3,9 @@ title: "Politika privatnosti"
 url: "/politika-privatnosti/"
 description: "Koje podatke prikupljamo putem sajta, zašto, koliko ih čuvamo i kako da ostvarite svoja prava."
 ---
-> **Nacrt.** Tekst treba prilagoditi stvarnoj praksi obrade podataka i pre objavljivanja dati na pravnu proveru. Delovi u uglastim zagradama moraju biti dopunjeni.
-
 ## Rukovalac podacima
 
-Veritas Software, [pravni naziv, adresa i matični broj]. Kontakt za pitanja o privatnosti: [email adresa].
+Janko Jovičić PR Računarsko programiranje Veritas Software Valjevo, Mišarska 13, 14000 Valjevo, PIB 114825676, MB 67882083. Kontakt za pitanja o privatnosti: jankojovicicwork@gmail.com, 061 626 3562.
 
 ## Koje podatke prikupljamo
 
@@ -19,15 +17,15 @@ Podatke koristimo da bismo odgovorili na upit i pripremili eventualnu ponudu. Os
 
 ## Ko obrađuje podatke
 
-Sajt i formu hostuje Netlify, Inc., koji upite obrađuje kao obrađivač, što može uključivati prenos podataka van Srbije i Evropskog ekonomskog prostora. Obaveštenja o upitima stižu na naš poslovni email. [Navesti email provajdera i druge obrađivače.]
+Sajt i formu hostuje Netlify, Inc., koji upite obrađuje kao obrađivač, što može uključivati prenos podataka van Srbije i Evropskog ekonomskog prostora. Obaveštenja o upitima stižu na naš poslovni email. Email primamo putem usluge Gmail kompanije Google.
 
 ## Koliko čuvamo podatke
 
-Upite čuvamo [npr. 12 meseci] od poslednje komunikacije, osim ako je nastao poslovni odnos ili zakon zahteva duže čuvanje.
+Upite čuvamo 12 meseci od poslednje komunikacije, osim ako je nastao poslovni odnos ili zakon zahteva duže čuvanje.
 
 ## Vaša prava
 
-Možete zatražiti pristup, ispravku, brisanje, ograničenje obrade ili prenos podataka i povući saglasnost. Pišite nam na [email adresa]. Imate pravo pritužbe Povereniku za informacije od javnog značaja i zaštitu podataka o ličnosti, a ako se na vas primenjuje GDPR, i nadležnom organu u svojoj državi.
+Možete zatražiti pristup, ispravku, brisanje, ograničenje obrade ili prenos podataka i povući saglasnost. Pišite nam na jankojovicicwork@gmail.com. Imate pravo pritužbe Povereniku za informacije od javnog značaja i zaštitu podataka o ličnosti, a ako se na vas primenjuje GDPR, i nadležnom organu u svojoj državi.
 
 ## Kolačići i lokalno skladištenje
 

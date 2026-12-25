@@ -1,5 +1,5 @@
 # Production domain. Netlify overrides this with -b $URL (see netlify.toml).
-baseURL = "https://example.com/"
+baseURL = "https://www.veritas-software.rs/"
 title = "Veritas Software"
 defaultContentLanguage = "sr"
 defaultContentLanguageInSubdir = false
@@ -31,13 +31,20 @@ quality = 80
 # Company details. Leave a value empty to show a clearly marked placeholder.
 [params.company]
 name = "Veritas Software"
-email = ""        # business email, e.g. "kontakt@vasdomen.rs"
-phone = ""        # optional
-linkedin = ""     # full URL, optional
+legalName = "Janko Jovičić PR Računarsko programiranje Veritas Software Valjevo"
+street = "Mišarska 13"
+postalCode = "14000"
+city = "Valjevo"
+taxId = "114825676"        # PIB
+registryNo = "67882083"    # matični broj
+founded = "2025-01-15"
+email = "jankojovicicwork@gmail.com"
+phone = "+381 61 626 3562"
+linkedin = ""              # full URL, optional
 [params.qualification]
-holder = ""           # full name of the CCNA holder
-verificationUrl = ""  # optional Cisco / Credly verification link
-validUntil = ""       # only fill in once verified, e.g. "2028-05-01"
+holder = "Janko Jovičić"
+verificationUrl = ""       # optional Cisco / Credly verification link
+validUntil = ""            # only fill in once verified, e.g. "2028-05-01"
 
 [languages.sr]
 label = "Srpski"
@@ -45,7 +52,8 @@ locale = "sr-Latn-RS"
 weight = 1
 [languages.sr.params]
 short = "SR"
-location = "Srbija · saradnja sa klijentima iz inostranstva"
+location = "Valjevo, Srbija · otvoreni za saradnju sa inostranstvom"
+country = "Srbija"
 [languages.sr.permalinks.section]
 services = "/usluge/"
 projects = "/projekti/"
@@ -70,7 +78,8 @@ locale = "en-US"
 weight = 2
 [languages.en.params]
 short = "EN"
-location = "Serbia · working with international clients"
+location = "Valjevo, Serbia · open to international work"
+country = "Serbia"
 
 [[menus.main]]
 pageRef = "/"

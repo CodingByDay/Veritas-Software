@@ -1,7 +1,7 @@
 ---
 title: "About"
 description: "How Veritas Software approaches software development and digitalisation, and the expertise behind it."
-lead: "Veritas Software is a software engineering company focused on developing practical digital solutions that help businesses operate more efficiently."
+lead: "A software business from Valjevo, Serbia, for practical digital solutions: from business applications to warehouses, handheld terminals and networks."
 approach:
   title: "Our approach"
   items:
@@ -13,15 +13,19 @@ approach:
     - {title: "Clear communication", text: "We are open about scope, risks and limitations."}
 expertise:
   title: "Technical expertise"
-  items: ["Software engineering", "Business process digitalisation", "Web development", "Android development", "Networking", "Cybersecurity"]
+  items: ["Software engineering", "Business process digitalisation", "WMS and RFID", "Android systems", "Business analytics", "Web development", "Networking", "Cybersecurity"]
 certification:
   title: "Professional qualification"
   name: "Cisco Certified Network Associate (CCNA)"
-  text: "The founder holds a CCNA certification, demonstrating professional knowledge of networking fundamentals, routing, switching and network infrastructure."
+  text: "The founder, Janko Jovičić, holds a CCNA certification, demonstrating professional knowledge of networking fundamentals, routing, switching and network infrastructure."
 values:
   title: "Company values"
   items: ["Integrity", "Engineering quality", "Transparency", "Reliability", "Continuous improvement", "Security awareness"]
 ---
 ## Who we are
 
-We build custom software, digitalise business processes and develop web and Android applications. Networking and security knowledge helps us see the whole system, not just the screen the user looks at.
+Veritas Software is a sole proprietorship registered in Valjevo, Serbia, in January 2025 for computer programming. It is run by Janko Jovičić.
+
+We build custom software, warehouse management and RFID tracking solutions, Android applications and business analytics. Knowledge of networking and security helps us see the whole system, from the reader on the shelf to the report on the screen.
+
+You work directly: the person you discuss the problem with is the one who designs and builds the solution.

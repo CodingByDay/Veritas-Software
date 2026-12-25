@@ -10,8 +10,9 @@
       <h2>{{ site.Params.company.name }}</h2>
       <dl>
         <dt>{{ T "email" }}</dt><dd>{{ partial "email.html" . }}</dd>
-        {{- with site.Params.company.phone }}<dt>{{ T "phone" }}</dt><dd><a href="tel:{{ replace . " " "" }}">{{ . }}</a></dd>{{ end }}
-        <dt>{{ T "location" }}</dt><dd>{{ site.Params.location }}</dd>
+        {{- with site.Params.company.phone }}<dt>{{ T "phone" }}</dt><dd><a href="tel:{{ replace . " " "" | safeURL }}">{{ . }}</a></dd>{{ end }}
+        <dt>{{ T "address" }}</dt><dd>{{ site.Params.company.street }}<br>{{ site.Params.company.postalCode }} {{ site.Params.company.city }}, {{ site.Params.country }}</dd>
+        <dt>{{ T "company" }}</dt><dd>{{ site.Params.company.legalName }}<br>{{ T "taxId" }} {{ site.Params.company.taxId }}<br>{{ T "registryNo" }} {{ site.Params.company.registryNo }}</dd>
         {{- with site.Params.company.linkedin }}<dt>LinkedIn</dt><dd><a href="{{ . }}" rel="noopener">LinkedIn ↗</a></dd>{{ end }}
       </dl>
     </aside>

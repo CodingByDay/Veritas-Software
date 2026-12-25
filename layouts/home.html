@@ -28,20 +28,9 @@
   <div class="wrap">
     {{ partial "section-head.html" (dict "n" "01" "title" $p.servicesSection.title "text" $p.servicesSection.text) }}
     <div class="service-grid">
-      {{- with site.GetPage "/services/custom-software" }}{{ partial "service-card.html" (dict "page" . "big" true) }}{{ end }}
-      {{- with site.GetPage "/services/digitalisation" }}{{ partial "service-card.html" (dict "page" . "big" true) }}{{ end }}
-      {{- $web := site.GetPage "/services/web-development" }}
-      {{- $android := site.GetPage "/services/android-development" }}
-      <article class="card service-card">
-        {{ partial "icon.html" "window" }}
-        <h3>Web &amp; Android</h3>
-        <p>{{ $web.Description }}</p>
-        <ul class="link-list">
-          <li><a href="{{ $web.RelPermalink }}">{{ $web.Title }} <span aria-hidden="true">→</span></a></li>
-          <li><a href="{{ $android.RelPermalink }}">{{ $android.Title }} <span aria-hidden="true">→</span></a></li>
-        </ul>
-      </article>
-      {{- with site.GetPage "/services/cybersecurity" }}{{ partial "service-card.html" (dict "page" .) }}{{ end }}
+      {{- range $services.RegularPages.ByWeight }}
+      {{ partial "service-card.html" (dict "page" . "big" (le .Weight 2)) }}
+      {{- end }}
     </div>
   </div>
 </section>

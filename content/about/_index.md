@@ -1,7 +1,7 @@
 ---
 title: "O nama"
 description: "Kako Veritas Software pristupa razvoju softvera i digitalizaciji, i koja znanja stoje iza toga."
-lead: "Veritas Software je kompanija za softversko inženjerstvo usmerena na praktična digitalna rešenja koja firmama pomažu da rade efikasnije."
+lead: "Softverska radnja iz Valjeva za praktična digitalna rešenja: od poslovnih aplikacija do magacina, ručnih terminala i mreže."
 approach:
   title: "Naš pristup"
   items:
@@ -13,15 +13,19 @@ approach:
     - {title: "Jasna komunikacija", text: "Otvoreno govorimo o obimu, rizicima i ograničenjima."}
 expertise:
   title: "Tehnička stručnost"
-  items: ["Softversko inženjerstvo", "Digitalizacija poslovnih procesa", "Web razvoj", "Android razvoj", "Računarske mreže", "Informaciona bezbednost"]
+  items: ["Softversko inženjerstvo", "Digitalizacija poslovnih procesa", "WMS i RFID", "Android sistemi", "Poslovna analitika", "Web razvoj", "Računarske mreže", "Informaciona bezbednost"]
 certification:
   title: "Stručna kvalifikacija"
   name: "Cisco Certified Network Associate (CCNA)"
-  text: "Osnivač kompanije je nosilac CCNA sertifikata, koji potvrđuje profesionalno znanje o osnovama mreža, rutiranju, komutaciji i mrežnoj infrastrukturi."
+  text: "Osnivač, Janko Jovičić, nosilac je CCNA sertifikata, koji potvrđuje profesionalno znanje o osnovama mreža, rutiranju, komutaciji i mrežnoj infrastrukturi."
 values:
   title: "Vrednosti"
   items: ["Integritet", "Inženjerski kvalitet", "Transparentnost", "Pouzdanost", "Stalno usavršavanje", "Svest o bezbednosti"]
 ---
 ## Ko smo
 
-Razvijamo softver po meri, digitalizujemo poslovne procese i pravimo web i Android aplikacije. Znanje o mrežama i bezbednosti pomaže nam da sagledamo ceo sistem, a ne samo ekran koji korisnik vidi.
+Veritas Software je preduzetnička radnja registrovana u Valjevu u januaru 2025. godine, za delatnost računarskog programiranja. Vodi je Janko Jovičić.
+
+Razvijamo softver po meri, rešenja za upravljanje magacinom i RFID praćenje, Android aplikacije i poslovnu analitiku. Znanje o mrežama i bezbednosti pomaže da se sagleda ceo sistem, od čitača na polici do izveštaja na ekranu.
+
+Saradnja je direktna: ista osoba sa kojom razgovarate o problemu projektuje i pravi rešenje.

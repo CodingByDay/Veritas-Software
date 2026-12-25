@@ -9,3 +9,7 @@
   items: {sr: ["TCP/IP", "Rutiranje i komutacija", "Mrežna infrastruktura", "Linux", "Virtuelizacija"], en: ["TCP/IP", "Routing and switching", "Network infrastructure", "Linux", "Virtualisation"]}
 - title: {sr: "Bezbednost", en: "Security"}
   items: {sr: ["Procena ranjivosti", "Penetraciono testiranje", "Mrežna bezbednost", "Bezbednosno ojačavanje sistema"], en: ["Vulnerability assessment", "Penetration testing", "Network security", "Security hardening"]}
+- title: {sr: "Magacin i identifikacija", en: "Warehouse and identification"}
+  items: {sr: ["WMS", "RFID", "Bar-kod", "Android ručni terminali"], en: ["WMS", "RFID", "Barcode", "Android handheld terminals"]}
+- title: {sr: "Poslovna analitika", en: "Business analytics"}
+  items: {sr: ["Kontrolne table", "Izveštavanje", "SQL analiza", "Modeli podataka"], en: ["Dashboards", "Reporting", "SQL analysis", "Data models"]}

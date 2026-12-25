@@ -83,7 +83,6 @@
 .icon{fill:none;stroke:var(--link);stroke-width:1.6;margin-bottom:1.25rem}
 .service-grid{display:grid;gap:1.25rem}
 @media (min-width:48rem){.service-grid{grid-template-columns:repeat(6,1fr)}.service-card{grid-column:span 2}.service-card-lg{grid-column:span 3}}
-@media (min-width:48rem){.service-grid:has(>:nth-child(4):last-child)>:nth-child(n+3){grid-column:span 3}}
 .service-card{display:flex;flex-direction:column}
 .service-card-lg{border-top:3px solid var(--accent)}
 .service-card-lg h3{font-size:1.5rem}
@@ -262,3 +261,4 @@ aside.card h2{font-size:1.25rem}
 .timeline li{counter-increment:t;display:grid;grid-template-columns:auto 1fr;column-gap:1rem;align-content:start;padding:1.5rem;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--shadow)}
 .timeline li::before{content:counter(t);grid-row:span 2;display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:linear-gradient(135deg,#2563EB,#0E7490);color:#fff;font-weight:750}
 .timeline h3{margin:0 0 .3rem}.timeline p{margin:0;color:var(--muted);font-size:.95rem}
+@media (min-width:62rem){.strip{grid-template-columns:repeat(4,1fr)}}

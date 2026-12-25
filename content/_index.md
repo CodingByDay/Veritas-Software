@@ -1,14 +1,14 @@
 ---
-title: "Softver po meri i digitalizacija poslovanja"
-description: "Veritas Software razvija softver po meri, digitalizuje poslovne procese i pravi web i Android aplikacije. Uz to radimo bezbednosne procene sistema."
+title: "Softver po meri, WMS i RFID rešenja"
+description: "Veritas Software iz Valjeva razvija softver po meri, WMS i RFID rešenja, Android aplikacije i poslovnu analitiku i radi sa računarskim mrežama."
 hero:
-  eyebrow: "Softversko inženjerstvo · Digitalizacija · Bezbednost"
+  eyebrow: "Softver · WMS i RFID · Analitika · Mreže"
   title: "Softver koji radi za"
   highlight: "vaše poslovanje."
-  text: "Projektujemo i razvijamo softver po meri, digitalizujemo poslovne procese i pravimo aplikacije koje organizacijama pomažu da rade efikasnije."
+  text: "Razvijamo softver po meri, rešenja za magacine sa RFID i Android uređajima i poslovnu analitiku, uz CCNA znanje o mrežama na kojima sve to radi."
 servicesSection:
   title: "Od poslovnog problema do rešenja koje radi"
-  text: "Razvoj softvera i digitalizacija su srž našeg posla. Bezbednost i mreže su specijalistička znanja koja ga dopunjuju."
+  text: "Razvoj softvera i digitalizacija su srž posla. Na njih se nadovezuju magacinska rešenja, analitika, mobilni uređaji, bezbednost i mreže."
 why:
   title: "Zašto Veritas Software"
   text: "Tehnologija ima smisla samo ako rešava stvaran problem. Zato počinjemo od vašeg načina rada."
@@ -22,7 +22,7 @@ why:
     - title: "Bezbednost od početka"
       text: "O pristupu, podacima i zaštiti razmišljamo tokom razvoja, a ne posle njega."
     - title: "Direktna komunikacija"
-      text: "Razgovarate sa ljudima koji projektuju i razvijaju rešenje."
+      text: "Razgovarate direktno sa osobom koja projektuje i razvija vaše rešenje."
     - title: "Dugoročna vrednost"
       text: "Pišemo softver koji se može održavati i menjati kako se poslovanje menja."
 processSection:
@@ -40,7 +40,7 @@ techSection:
   text: "Alate biramo prema zadatku i okruženju u koje se rešenje uklapa."
 aboutSection:
   title: "Inženjerski pristup poslovnim problemima"
-  text: "Veritas Software je kompanija za softversko inženjerstvo usmerena na praktična digitalna rešenja. Spajamo iskustvo u razvoju softvera sa znanjem o mrežama, infrastrukturi i informacionoj bezbednosti."
+  text: "Veritas Software je softverska radnja iz Valjeva koju od 2025. godine vodi Janko Jovičić. Spaja razvoj softvera sa znanjem o mrežama, uređajima i magacinskim sistemima."
 ctaSection:
   title: "Imate projekat na umu?"
   text: "Razgovarajmo o tome kako tehnologija može da unapredi vaše poslovanje."

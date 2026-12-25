@@ -2,7 +2,7 @@
 title: "Web Application Development"
 slug: "web-applications"
 description: "Modern web applications, portals and administrative systems accessible on every device."
-weight: 3
+weight: 5
 icon: "window"
 formValue: "web"
 lead: "Web applications that are clear on desktop and phone and connected to your data."

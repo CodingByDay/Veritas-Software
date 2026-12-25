@@ -2,7 +2,7 @@
 title: "Bezbednost i penetraciono testiranje"
 slug: "bezbednost"
 description: "Procene bezbednosti web aplikacija i mreža i ovlašćeno penetraciono testiranje u dogovorenom obimu."
-weight: 5
+weight: 7
 icon: "shield"
 formValue: "security"
 lead: "Otkrijte ranjivosti, razumite stvarni rizik i dobijte jasne preporuke za otklanjanje."

@@ -25,6 +25,7 @@
       <h2>{{ T "contact" }}</h2>
       <ul>
         <li>{{ partial "email.html" . }}</li>
+        {{- with site.Params.company.phone }}<li><a href="tel:{{ replace . " " "" | safeURL }}">{{ . }}</a></li>{{ end }}
         {{- with site.Params.company.linkedin }}<li><a href="{{ . }}" rel="noopener">LinkedIn</a></li>{{ end }}
         <li>{{ site.Params.location }}</li>
       </ul>
@@ -32,7 +33,7 @@
   </div>
   <div class="wrap footer-bottom">
     <p>© {{ now.Year }} {{ site.Params.company.name }}. {{ T "rights" }}</p>
-    <p><span class="placeholder">{{ T "legalPlaceholder" }}</span></p>
+    {{- with site.Params.company }}<p>{{ .legalName }} · {{ .street }}, {{ .postalCode }} {{ .city }} · {{ T "taxId" }} {{ .taxId }} · {{ T "registryNo" }} {{ .registryNo }}</p>{{ end }}
     {{- with site.GetPage "/privacy" }}<p><a href="{{ .RelPermalink }}">{{ T "privacy" }}</a></p>{{ end }}
   </div>
 </footer>

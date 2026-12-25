@@ -1,14 +1,14 @@
 ---
-title: "Custom software and business digitalisation"
-description: "Veritas Software builds custom software, digitalises business processes and develops web and Android applications, with security assessment services."
+title: "Custom software, WMS and RFID solutions"
+description: "Veritas Software from Valjevo, Serbia builds custom software, WMS and RFID solutions, Android applications and business analytics, and does networking."
 hero:
-  eyebrow: "Software engineering · Digitalisation · Cybersecurity"
+  eyebrow: "Software · WMS and RFID · Analytics · Networks"
   title: "Software that works for"
   highlight: "your business."
-  text: "We design and develop custom software solutions, digitalise business processes and build applications that help organisations work more efficiently."
+  text: "We build custom software, warehouse solutions with RFID and Android devices, and business analytics, backed by CCNA knowledge of the networks it all runs on."
 servicesSection:
   title: "From a business problem to a working solution"
-  text: "Software development and digitalisation are the core of our work. Security and networking are specialist skills that complement it."
+  text: "Software development and digitalisation are the core of the work, extended by warehouse solutions, analytics, mobile devices, security and networking."
 why:
   title: "Why Veritas Software"
   text: "Technology only makes sense when it solves a real problem. That is why we start with the way you work."
@@ -22,7 +22,7 @@ why:
     - title: "Security-conscious development"
       text: "Access, data and protection are considered during development, not after it."
     - title: "Direct communication"
-      text: "You talk to the people who design and build the solution."
+      text: "You talk directly to the person who designs and builds your solution."
     - title: "Long-term value"
       text: "We write software that can be maintained and changed as your business changes."
 processSection:
@@ -40,7 +40,7 @@ techSection:
   text: "We choose tools to fit the task and the environment the solution has to live in."
 aboutSection:
   title: "An engineering approach to business problems"
-  text: "Veritas Software is a software engineering company focused on practical digital solutions. We combine software development experience with knowledge of networking, infrastructure and information security."
+  text: "Veritas Software is a software business from Valjevo, Serbia, run since 2025 by Janko Jovičić. It combines software development with knowledge of networks, devices and warehouse systems."
 ctaSection:
   title: "Have a project in mind?"
   text: "Let's discuss how technology can improve your business."

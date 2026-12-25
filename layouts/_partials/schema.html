@@ -1,6 +1,9 @@
 {{- $p := .page -}}
 {{- $orgId := printf "%s#organization" ("" | absURL) -}}
 {{- $org := dict "@type" "Organization" "@id" $orgId "name" site.Params.company.name "url" ("" | absURL) "logo" ("favicon/apple-touch-icon.png" | absURL) -}}
+{{- with site.Params.company -}}
+{{- $org = merge $org (dict "legalName" .legalName "telephone" .phone "taxID" .taxId "foundingDate" .founded "address" (dict "@type" "PostalAddress" "streetAddress" .street "postalCode" .postalCode "addressLocality" .city "addressCountry" "RS")) -}}
+{{- end -}}
 {{- with site.Params.company.email }}{{ $org = merge $org (dict "email" .) }}{{ end -}}
 {{- with site.Params.company.linkedin }}{{ $org = merge $org (dict "sameAs" (slice .)) }}{{ end -}}
 {{- $graph := slice $org -}}

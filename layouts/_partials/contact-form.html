@@ -33,7 +33,7 @@
       <label for="f-service">{{ T "fService" }}</label>
       <select id="f-service" name="service" required aria-describedby="f-service-err">
         <option value="">{{ T "choose" }}</option>
-        {{- range slice "software" "digital" "web" "android" "security" "network" "other" }}
+        {{- range slice "software" "digital" "wms" "analytics" "web" "android" "security" "network" "other" }}
         <option value="{{ . }}">{{ T (printf "svc_%s" .) }}</option>
         {{- end }}
       </select>
