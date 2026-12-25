@@ -38,9 +38,14 @@ processSection:
 techSection:
   title: "Tehnologije"
   text: "Alate biramo prema zadatku i okruženju u koje se rešenje uklapa."
-aboutSection:
-  title: "Inženjerski pristup poslovnim problemima"
-  text: "Veritas Software je softverska radnja iz Valjeva koju od 2025. godine vodi Janko Jovičić. Spaja razvoj softvera sa znanjem o mrežama, uređajima i magacinskim sistemima."
+flowSection:
+  title: "Od police do izveštaja"
+  text: "Kako jedan podatak iz magacina stiže do osobe koja donosi odluku."
+  steps:
+    - {icon: "box", title: "Oznaka", text: "Roba i lokacije dobijaju RFID oznaku ili bar-kod."}
+    - {icon: "phone", title: "Čitač", text: "Android terminal beleži prijem, premeštanje i izdavanje na licu mesta."}
+    - {icon: "flow", title: "Sistem", text: "Podatak odmah ide u WMS i povezane poslovne sisteme."}
+    - {icon: "chart", title: "Izveštaj", text: "Kontrolna tabla pokazuje stanje i gde treba reagovati."}
 ctaSection:
   title: "Imate projekat na umu?"
   text: "Razgovarajmo o tome kako tehnologija može da unapredi vaše poslovanje."

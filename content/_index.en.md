@@ -38,9 +38,14 @@ processSection:
 techSection:
   title: "Technology"
   text: "We choose tools to fit the task and the environment the solution has to live in."
-aboutSection:
-  title: "An engineering approach to business problems"
-  text: "Veritas Software is a software business from Valjevo, Serbia, run since 2025 by Janko Jovičić. It combines software development with knowledge of networks, devices and warehouse systems."
+flowSection:
+  title: "From the shelf to the report"
+  text: "How a single piece of warehouse data reaches the person making the decision."
+  steps:
+    - {icon: "box", title: "Tag", text: "Goods and locations get an RFID tag or a barcode."}
+    - {icon: "phone", title: "Reader", text: "An Android terminal records receiving, moves and dispatch on the spot."}
+    - {icon: "flow", title: "System", text: "The data goes straight into the WMS and connected business systems."}
+    - {icon: "chart", title: "Report", text: "A dashboard shows the current state and where to act."}
 ctaSection:
   title: "Have a project in mind?"
   text: "Let's discuss how technology can improve your business."

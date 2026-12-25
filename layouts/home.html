@@ -13,32 +13,52 @@
         <a class="btn btn-ghost" href="{{ $services.RelPermalink }}">{{ T "ctaServices" }}</a>
       </div>
     </div>
-    {{ partial "hero-diagram.html" . }}
-  </div>
-  <div class="wrap">
-    <ul class="strip">
-      {{- range $services.RegularPages.ByWeight }}
-      <li><a href="{{ .RelPermalink }}">{{ partial "icon.html" .Params.icon }}<span>{{ .Title }}</span></a></li>
-      {{- end }}
-    </ul>
+    {{ partial "hero-visual.html" . }}
   </div>
 </section>
 
 <section class="section">
   <div class="wrap">
-    {{ partial "section-head.html" (dict "n" "01" "title" $p.servicesSection.title "text" $p.servicesSection.text) }}
-    <div class="service-grid">
+    {{ partial "section-head.html" (dict "title" $p.servicesSection.title "text" $p.servicesSection.text) }}
+    <div class="bento">
       {{- range $services.RegularPages.ByWeight }}
-      {{ partial "service-card.html" (dict "page" . "big" (le .Weight 2)) }}
+      {{ partial "service-card.html" (dict "page" . "big" (eq .Params.icon "code")) }}
       {{- end }}
     </div>
   </div>
 </section>
 
-<section class="section section-dark">
+<section class="section section-surface">
   <div class="wrap">
-    {{ partial "section-head.html" (dict "n" "02" "title" $p.why.title "text" $p.why.text) }}
-    <ul class="feature-grid">
+    {{ partial "section-head.html" (dict "title" $p.flowSection.title "text" $p.flowSection.text) }}
+    <ol class="flow">
+      {{- range $p.flowSection.steps }}
+      <li>{{ partial "icon.html" .icon }}<h3>{{ .title }}</h3><p>{{ .text }}</p></li>
+      {{- end }}
+    </ol>
+    {{- with site.GetPage "/services/wms-rfid" }}
+    <p class="after-grid center"><a class="btn btn-ghost" href="{{ .RelPermalink }}">{{ .Title }} <span aria-hidden="true">→</span></a></p>
+    {{- end }}
+  </div>
+</section>
+
+{{- with site.GetPage "/projects" }}
+<section class="section">
+  <div class="wrap">
+    {{ partial "section-head.html" (dict "title" $p.projectsSection.title "text" $p.projectsSection.text) }}
+    <div class="project-grid">
+      {{- range first 3 (where .RegularPages.ByWeight "Params.featured" true) }}
+      {{ partial "project-card.html" . }}
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{- end }}
+
+<section class="section night">
+  <div class="wrap">
+    {{ partial "section-head.html" (dict "title" $p.why.title "text" $p.why.text) }}
+    <ul class="why">
       {{- range $p.why.items }}
       <li><h3>{{ .title }}</h3><p>{{ .text }}</p></li>
       {{- end }}
@@ -46,44 +66,22 @@
   </div>
 </section>
 
-{{- with site.GetPage "/projects" }}
 <section class="section">
   <div class="wrap">
-    {{ partial "section-head.html" (dict "n" "★" "title" $p.projectsSection.title "text" $p.projectsSection.text) }}
-    <div class="project-grid">
-      {{- range first 3 (where .RegularPages.ByWeight "Params.featured" true) }}
-      {{ partial "project-card.html" . }}
-      {{- end }}
-    </div>
-    <p class="after-grid"><a class="btn btn-ghost" href="{{ .RelPermalink }}">{{ T "allProjects" }}</a></p>
-  </div>
-</section>
-{{- end }}
-
-<section class="section">
-  <div class="wrap">
-    {{ partial "section-head.html" (dict "n" "03" "title" $p.processSection.title "text" $p.processSection.text) }}
-    <ol class="timeline">
+    {{ partial "section-head.html" (dict "title" $p.processSection.title "text" $p.processSection.text) }}
+    <ol class="track">
       {{- range $p.processSection.steps }}
       <li><h3>{{ .title }}</h3><p>{{ .text }}</p></li>
       {{- end }}
     </ol>
-  </div>
-</section>
-
-<section class="section section-surface">
-  <div class="wrap">
-    {{ partial "section-head.html" (dict "n" "04" "title" $p.techSection.title "text" $p.techSection.text) }}
-    {{ partial "tech-list.html" . }}
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-  <div class="about-band">
-    {{ partial "section-head.html" (dict "n" "05" "title" $p.aboutSection.title "text" $p.aboutSection.text) }}
-    <p><a class="btn btn-ghost" href="{{ (site.GetPage "/about").RelPermalink }}">{{ T "aboutMore" }}</a></p>
-  </div>
+    <div class="stack">
+      <h2>{{ $p.techSection.title }}</h2>
+      <ul class="tags">
+        {{- $all := slice }}
+        {{- range hugo.Data.technologies }}{{ $all = $all | append (index .items site.Language.Name) }}{{ end }}
+        {{- range uniq $all }}<li>{{ . }}</li>{{ end }}
+      </ul>
+    </div>
   </div>
 </section>
 

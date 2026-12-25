@@ -5,5 +5,10 @@
   {{- if .big }}
   <ul class="tags">{{ range first 4 .page.Params.offerings }}<li>{{ . }}</li>{{ end }}</ul>
   {{- end }}
+  {{- if eq .page.Params.icon "code" }}
+  {{ partial "tile-art.html" "code" }}
+  {{- else if eq .page.Params.icon "chart" }}
+  {{ partial "tile-art.html" "chart" }}
+  {{- end }}
   <span class="more" aria-hidden="true">{{ T "readMore" }} →</span>
 </article>

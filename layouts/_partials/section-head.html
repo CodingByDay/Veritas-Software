@@ -1,5 +1,5 @@
 <div class="section-head">
-  <p class="index">{{ .n }}</p>
+  {{- with .n }}<p class="index">{{ . }}</p>{{ end }}
   <h2>{{ .title }}</h2>
   {{- with .text }}<p>{{ . }}</p>{{ end }}
 </div>
