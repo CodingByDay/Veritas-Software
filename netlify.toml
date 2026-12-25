@@ -6,6 +6,10 @@ publish = "public"
 HUGO_VERSION = "0.173.1"
 HUGO_ENV = "production"
 
+# Detect Netlify Forms (the contact form) on every deploy.
+[build.processing]
+ignore_html_forms = false
+
 [context.deploy-preview]
 command = "hugo --gc --minify -b $DEPLOY_PRIME_URL"
 
