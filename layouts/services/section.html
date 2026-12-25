@@ -1,0 +1,22 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+<section class="section">
+  <div class="wrap">
+    <h2 class="sr-only">{{ T "allServices" }}</h2>
+    <div class="service-grid">
+      {{- range .RegularPages.ByWeight }}
+      {{ partial "service-card.html" (dict "page" . "big" (le .Weight 2)) }}
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{- with .Params.infra }}
+<section class="section section-surface">
+  <div class="wrap split">
+    <div><h2>{{ .title }}</h2><p>{{ .text }}</p></div>
+    <ul class="check-list">{{ range .items }}<li>{{ . }}</li>{{ end }}</ul>
+  </div>
+</section>
+{{- end }}
+{{ partial "cta.html" . }}
+{{ end }}

@@ -1,0 +1,12 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+<section class="section">
+  <div class="wrap narrow">
+    {{- range .RegularPages.ByDate.Reverse }}
+    {{ partial "article-card.html" . }}
+    {{- else }}<p>{{ T "noItems" }}</p>
+    {{- end }}
+  </div>
+</section>
+{{ partial "cta.html" . }}
+{{ end }}

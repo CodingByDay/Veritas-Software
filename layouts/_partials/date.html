@@ -1,0 +1,2 @@
+{{- if eq site.Language.Name "sr" }}{{ return (.Format "02.01.2006.") }}{{ end }}
+{{- return (.Format "2 January 2006") }}

@@ -1,0 +1,9 @@
+{{- $img := .Page.Resources.GetMatch .Destination -}}
+{{- if and $img (ne $img.MediaType.SubType "svg") -}}
+  {{- $w := math.Min $img.Width 1400 | int -}}
+  {{- $large := $img.Resize (printf "%dx webp" $w) -}}
+  {{- $small := $img.Resize (printf "%dx webp" (math.Min $img.Width 700 | int)) -}}
+  <img src="{{ $large.RelPermalink }}" srcset="{{ $small.RelPermalink }} {{ $small.Width }}w, {{ $large.RelPermalink }} {{ $large.Width }}w" sizes="(min-width: 800px) 720px, 100vw" alt="{{ .PlainText }}" width="{{ $large.Width }}" height="{{ $large.Height }}" loading="lazy" decoding="async">
+{{- else -}}
+  <img src="{{ with $img }}{{ .RelPermalink }}{{ else }}{{ .Destination | safeURL }}{{ end }}" alt="{{ .PlainText }}" loading="lazy" decoding="async">
+{{- end -}}

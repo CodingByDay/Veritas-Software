@@ -1,0 +1,11 @@
+{{ define "main" }}
+<div class="page-head grid-bg">
+  <div class="wrap narrow">
+    {{ partial "breadcrumbs.html" . }}
+    <h1>{{ .Title }}</h1>
+    <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date.html" .Date }}</time> · {{ .ReadingTime }} {{ T "minRead" }}</p>
+  </div>
+</div>
+<article class="section"><div class="wrap narrow prose">{{ .Content }}</div></article>
+{{ partial "cta.html" . }}
+{{ end }}

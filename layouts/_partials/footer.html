@@ -1,0 +1,38 @@
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      {{ partial "logo.html" . }}
+      <p>{{ T "footerDesc" }}</p>
+      <a class="btn btn-primary btn-sm" href="{{ (site.GetPage "/contact").RelPermalink }}">{{ T "cta" }}</a>
+    </div>
+    <nav aria-labelledby="f-nav">
+      <h2 id="f-nav">{{ T "navigation" }}</h2>
+      <ul>
+        {{- range site.Menus.main }}
+        <li><a href="{{ .URL }}">{{ T .Identifier }}</a></li>
+        {{- end }}
+      </ul>
+    </nav>
+    <nav aria-labelledby="f-svc">
+      <h2 id="f-svc">{{ T "services" }}</h2>
+      <ul>
+        {{- range (site.GetPage "/services").RegularPages.ByWeight }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+        {{- end }}
+      </ul>
+    </nav>
+    <div>
+      <h2>{{ T "contact" }}</h2>
+      <ul>
+        <li>{{ partial "email.html" . }}</li>
+        {{- with site.Params.company.linkedin }}<li><a href="{{ . }}" rel="noopener">LinkedIn</a></li>{{ end }}
+        <li>{{ site.Params.location }}</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© {{ now.Year }} {{ site.Params.company.name }}. {{ T "rights" }}</p>
+    <p><span class="placeholder">{{ T "legalPlaceholder" }}</span></p>
+    {{- with site.GetPage "/privacy" }}<p><a href="{{ .RelPermalink }}">{{ T "privacy" }}</a></p>{{ end }}
+  </div>
+</footer>

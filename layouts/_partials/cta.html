@@ -1,0 +1,11 @@
+{{- $cta := site.Home.Params.ctaSection }}
+{{- $contact := (site.GetPage "/contact").RelPermalink }}
+<section class="cta">
+  <div class="wrap cta-inner">
+    <div>
+      <h2>{{ $cta.title }}</h2>
+      <p>{{ $cta.text }}</p>
+    </div>
+    <a class="btn btn-primary" href="{{ $contact }}{{ with .Params.formValue }}?service={{ . }}{{ end }}">{{ T "getInTouch" }} <span aria-hidden="true">→</span></a>
+  </div>
+</section>

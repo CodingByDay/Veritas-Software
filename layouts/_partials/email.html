@@ -1,0 +1,5 @@
+{{- with site.Params.company.email -}}
+<a href="mailto:{{ . }}">{{ . }}</a>
+{{- else -}}
+<span class="placeholder">{{ T "phEmail" }}</span>
+{{- end -}}

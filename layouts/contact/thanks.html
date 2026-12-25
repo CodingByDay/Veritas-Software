@@ -1,0 +1,9 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+<section class="section">
+  <div class="wrap prose">
+    <p>{{ T "success" }}</p>
+    <p><a class="btn btn-primary" href="{{ site.Home.RelPermalink }}">{{ T "backHome" }}</a></p>
+  </div>
+</section>
+{{ end }}

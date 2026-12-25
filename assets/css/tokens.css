@@ -1,0 +1,16 @@
+/* Design tokens: the only place where colours, spacing and type scale are defined. */
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{
+  --bg:#FFFFFF; --surface:#FFFFFF; --tint:#F3F7FF; --text:#0F172A; --muted:#4B5A73; --accent:#2563EB; --accent-strong:#1D4ED8; --accent-2:#0E7490;
+  --accent-soft:#E8F0FF; --link:#1D4ED8; --border:#E1E9F5; --input-border:#7C8A9F; --danger:#B91C1C; --success:#166534;
+  --glow-a:rgba(59,130,246,.18); --glow-b:rgba(6,182,212,.16);
+  --shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -12px rgba(37,99,235,.18);
+  --shadow-lift:0 2px 4px rgba(15,23,42,.05),0 20px 40px -16px rgba(37,99,235,.30);
+  --font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,"Cascadia Code",Consolas,Menlo,monospace;
+  --radius:10px; --radius-lg:18px; --wrap:74rem; --gutter:clamp(1.25rem,4vw,2rem); --section:clamp(3.5rem,8vw,6.5rem);
+  color-scheme:light;
+}
+:root[data-theme="dark"]{--bg:#0B1220;--surface:#131F35;--tint:#0F192B;--text:#F1F5F9;--muted:#AAB7CB;--accent-2:#22D3EE;--accent-soft:#1B2B4B;--link:#8FB4FF;--border:#22304A;--input-border:#64789A;--danger:#FCA5A5;--success:#86EFAC;--glow-a:rgba(59,130,246,.16);--glow-b:rgba(6,182,212,.10);--shadow:none;--shadow-lift:none;color-scheme:dark}

@@ -1,0 +1,48 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+<section class="section"><div class="wrap prose">{{ .Content }}</div></section>
+{{- with .Params.approach }}
+<section class="section section-dark">
+  <div class="wrap">
+    <h2>{{ .title }}</h2>
+    <ul class="feature-grid">{{ range .items }}<li><h3>{{ .title }}</h3><p>{{ .text }}</p></li>{{ end }}</ul>
+  </div>
+</section>
+{{- end }}
+{{- with .Params.expertise }}
+<section class="section">
+  <div class="wrap split">
+    <h2>{{ .title }}</h2>
+    <ul class="check-list">{{ range .items }}<li>{{ . }}</li>{{ end }}</ul>
+  </div>
+</section>
+{{- end }}
+{{- with .Params.certification }}
+{{- $q := site.Params.qualification }}
+<section class="section section-surface" id="ccna">
+  <div class="wrap split">
+    <div><h2>{{ .title }}</h2><p>{{ .text }}</p></div>
+    <div class="card cert">
+      <p class="meta">{{ T "founderCert" }}</p>
+      <h3>{{ .name }}</h3>
+      <dl>
+        <dt>{{ T "certHolder" }}</dt><dd>{{ with $q.holder }}{{ . }}{{ else }}<span class="placeholder">{{ T "phHolder" }}</span>{{ end }}</dd>
+        <dt>{{ T "certArea" }}</dt><dd>{{ T "certAreaValue" }}</dd>
+        {{- with $q.validUntil }}<dt>{{ T "certValid" }}</dt><dd>{{ partial "date.html" (time.AsTime .) }}</dd>{{ end }}
+      </dl>
+      {{- with $q.verificationUrl }}<p><a href="{{ . }}" rel="noopener">{{ T "certVerify" }} ↗</a></p>{{ end }}
+      <p class="small">{{ T "certNote" }}</p>
+    </div>
+  </div>
+</section>
+{{- end }}
+{{- with .Params.values }}
+<section class="section">
+  <div class="wrap">
+    <h2>{{ .title }}</h2>
+    <ul class="value-grid">{{ range .items }}<li>{{ . }}</li>{{ end }}</ul>
+  </div>
+</section>
+{{- end }}
+{{ partial "cta.html" . }}
+{{ end }}

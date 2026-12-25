@@ -1,0 +1,70 @@
+{{- /* Netlify Forms. Field names and option values are identical in both languages. */ -}}
+{{- $thanks := (site.GetPage "/contact/thank-you").RelPermalink }}
+<form class="form" name="contact" method="POST" action="{{ $thanks }}" data-netlify="true" netlify-honeypot="bot-field"
+  data-contact-form data-sending="{{ T "sending" }}" data-err-required="{{ T "errRequired" }}" data-err-email="{{ T "errEmail" }}" data-err-consent="{{ T "errConsent" }}" data-err-summary="{{ T "errSummary" }}">
+  <input type="hidden" name="form-name" value="contact">
+  <input type="hidden" name="language" value="{{ site.Language.Name }}">
+  <p class="hp"><label>{{ T "honeypot" }} <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+  <div class="field-row">
+    <div class="field">
+      <label for="f-name">{{ T "fName" }}</label>
+      <input id="f-name" name="name" type="text" autocomplete="name" maxlength="120" required aria-describedby="f-name-err">
+      <p class="error" id="f-name-err"></p>
+    </div>
+    <div class="field">
+      <label for="f-company">{{ T "fCompany" }} <span class="opt">({{ T "optional" }})</span></label>
+      <input id="f-company" name="company" type="text" autocomplete="organization" maxlength="160">
+    </div>
+  </div>
+  <div class="field-row">
+    <div class="field">
+      <label for="f-email">{{ T "fEmail" }}</label>
+      <input id="f-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="f-email-err">
+      <p class="error" id="f-email-err"></p>
+    </div>
+    <div class="field">
+      <label for="f-phone">{{ T "fPhone" }} <span class="opt">({{ T "optional" }})</span></label>
+      <input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+    </div>
+  </div>
+  <div class="field-row">
+    <div class="field">
+      <label for="f-service">{{ T "fService" }}</label>
+      <select id="f-service" name="service" required aria-describedby="f-service-err">
+        <option value="">{{ T "choose" }}</option>
+        {{- range slice "software" "digital" "web" "android" "security" "network" "other" }}
+        <option value="{{ . }}">{{ T (printf "svc_%s" .) }}</option>
+        {{- end }}
+      </select>
+      <p class="error" id="f-service-err"></p>
+    </div>
+    <div class="field">
+      <label for="f-budget">{{ T "fBudget" }} <span class="opt">({{ T "optional" }})</span></label>
+      <select id="f-budget" name="budget">
+        <option value="">{{ T "choose" }}</option>
+        {{- range slice "unsure" "small" "medium" "large" }}
+        <option value="{{ . }}">{{ T (printf "budget_%s" .) }}</option>
+        {{- end }}
+      </select>
+    </div>
+  </div>
+  <div class="field">
+    <label for="f-message">{{ T "fMessage" }}</label>
+    <p class="hint" id="f-message-hint">{{ T "fMessageHint" }}</p>
+    <textarea id="f-message" name="message" rows="6" maxlength="5000" required aria-describedby="f-message-hint f-message-err"></textarea>
+    <p class="error" id="f-message-err"></p>
+  </div>
+  <div class="field">
+    <div class="check">
+      <input id="f-consent" name="consent" type="checkbox" value="yes" required aria-describedby="f-consent-err">
+      <label for="f-consent">{{ T "fConsent" }} <a href="{{ (site.GetPage "/privacy").RelPermalink }}">{{ T "fConsentLink" }}</a>.</label>
+    </div>
+    <p class="error" id="f-consent-err"></p>
+  </div>
+  <p class="small">{{ T "fNotice" }}</p>
+  <div class="form-status form-error" role="alert" hidden data-status="error">{{ T "failure" }}{{ with site.Params.company.email }} <a href="mailto:{{ . }}">{{ . }}</a>{{ end }}</div>
+  <p class="sr-only" role="status" data-status="live"></p>
+  <button class="btn btn-primary" type="submit">{{ T "send" }}</button>
+</form>
+<div class="form-status form-success" role="status" tabindex="-1" hidden data-status="success">{{ T "success" }}</div>

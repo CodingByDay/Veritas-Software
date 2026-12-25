@@ -1,0 +1,26 @@
+{{- $p := .page -}}
+{{- $orgId := printf "%s#organization" ("" | absURL) -}}
+{{- $org := dict "@type" "Organization" "@id" $orgId "name" site.Params.company.name "url" ("" | absURL) "logo" ("favicon/apple-touch-icon.png" | absURL) -}}
+{{- with site.Params.company.email }}{{ $org = merge $org (dict "email" .) }}{{ end -}}
+{{- with site.Params.company.linkedin }}{{ $org = merge $org (dict "sameAs" (slice .)) }}{{ end -}}
+{{- $graph := slice $org -}}
+{{- if and $p.IsPage (eq $p.Section "services") -}}
+  {{- $graph = $graph | append (dict "@type" "Service" "name" $p.Title "description" .desc "url" $p.Permalink "provider" (dict "@id" $orgId)) -}}
+{{- end -}}
+{{- if and $p.IsPage (eq $p.Section "insights") -}}
+  {{- $graph = $graph | append (dict "@type" "BlogPosting" "headline" $p.Title "description" .desc "datePublished" ($p.Date.Format "2006-01-02") "mainEntityOfPage" $p.Permalink "publisher" (dict "@id" $orgId) "author" (dict "@id" $orgId)) -}}
+{{- end -}}
+{{- if and (not $p.IsHome) (ne $p.Kind "404") -}}
+  {{- $items := slice -}}
+  {{- $chain := slice -}}
+  {{- range $p.Ancestors.Reverse }}{{ $chain = $chain | append . }}{{ end -}}
+  {{- $chain = $chain | append $p -}}
+  {{- range $i, $c := $chain -}}
+    {{- $name := cond $c.IsHome (T "home") $c.Title -}}
+    {{- $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "name" $name "item" $c.Permalink) -}}
+  {{- end -}}
+  {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "itemListElement" $items) -}}
+{{- end -}}
+{{- with dict "@context" "https://schema.org" "@graph" $graph -}}
+<script type="application/ld+json">{{ . | jsonify | safeJS }}</script>
+{{- end -}}

@@ -1,0 +1,11 @@
+# Only list technologies the company actually provides.
+- title: {sr: "Softversko inženjerstvo", en: "Software engineering"}
+  items: {sr: ["C#", ".NET", "Java", "REST API", "SQL", "Softverska arhitektura"], en: ["C#", ".NET", "Java", "REST APIs", "SQL", "Software architecture"]}
+- title: {sr: "Frontend i web", en: "Frontend and web"}
+  items: {sr: ["React", "JavaScript", "HTML", "CSS", "Responzivne web aplikacije"], en: ["React", "JavaScript", "HTML", "CSS", "Responsive web applications"]}
+- title: {sr: "Mobilni razvoj", en: "Mobile development"}
+  items: {sr: ["Android", "Kotlin", "Java"], en: ["Android", "Kotlin", "Java"]}
+- title: {sr: "Infrastruktura i mreže", en: "Infrastructure and networking"}
+  items: {sr: ["TCP/IP", "Rutiranje i komutacija", "Mrežna infrastruktura", "Linux", "Virtuelizacija"], en: ["TCP/IP", "Routing and switching", "Network infrastructure", "Linux", "Virtualisation"]}
+- title: {sr: "Bezbednost", en: "Security"}
+  items: {sr: ["Procena ranjivosti", "Penetraciono testiranje", "Mrežna bezbednost", "Bezbednosno ojačavanje sistema"], en: ["Vulnerability assessment", "Penetration testing", "Network security", "Security hardening"]}

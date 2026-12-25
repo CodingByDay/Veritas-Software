@@ -1,0 +1,15 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+<section class="section">
+  <div class="wrap">
+    <h2 class="sr-only">{{ .Title }}</h2>
+    <div class="project-grid">
+      {{- range .RegularPages.ByWeight }}
+      {{ partial "project-card.html" . }}
+      {{- else }}<p>{{ T "noItems" }}</p>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{ partial "cta.html" . }}
+{{ end }}

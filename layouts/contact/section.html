@@ -1,0 +1,20 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+<section class="section">
+  <div class="wrap contact">
+    <div>
+      <h2>{{ T "formTitle" }}</h2>
+      {{ partial "contact-form.html" . }}
+    </div>
+    <aside class="card">
+      <h2>{{ site.Params.company.name }}</h2>
+      <dl>
+        <dt>{{ T "email" }}</dt><dd>{{ partial "email.html" . }}</dd>
+        {{- with site.Params.company.phone }}<dt>{{ T "phone" }}</dt><dd><a href="tel:{{ replace . " " "" }}">{{ . }}</a></dd>{{ end }}
+        <dt>{{ T "location" }}</dt><dd>{{ site.Params.location }}</dd>
+        {{- with site.Params.company.linkedin }}<dt>LinkedIn</dt><dd><a href="{{ . }}" rel="noopener">LinkedIn ↗</a></dd>{{ end }}
+      </dl>
+    </aside>
+  </div>
+</section>
+{{ end }}

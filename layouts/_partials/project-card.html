@@ -1,0 +1,11 @@
+<article class="card project-card">
+  <div class="project-media">{{ partial "cover.html" (dict "page" . "lazy" true) }}</div>
+  <p class="meta">{{ T (printf "type_%s" .Params.projectType) }}{{ with .Params.categories }} · {{ index . 0 }}{{ end }}</p>
+  <h3><a class="stretched" href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  <p>{{ .Description }}</p>
+  <dl class="ps">
+    {{- with .Params.problem }}<dt>{{ T "problem" }}</dt><dd>{{ . }}</dd>{{ end }}
+    {{- with .Params.solution }}<dt>{{ T "solution" }}</dt><dd>{{ . }}</dd>{{ end }}
+  </dl>
+  <ul class="tags">{{ range .GetTerms "technologies" }}<li>{{ .LinkTitle }}</li>{{ end }}</ul>
+</article>

@@ -1,0 +1,9 @@
+<article class="card service-card{{ if .big }} service-card-lg{{ end }}">
+  {{ partial "icon.html" .page.Params.icon }}
+  <h3><a class="stretched" href="{{ .page.RelPermalink }}">{{ .page.Title }}</a></h3>
+  <p>{{ .page.Description }}</p>
+  {{- if .big }}
+  <ul class="tags">{{ range first 4 .page.Params.offerings }}<li>{{ . }}</li>{{ end }}</ul>
+  {{- end }}
+  <span class="more" aria-hidden="true">{{ T "readMore" }} →</span>
+</article>

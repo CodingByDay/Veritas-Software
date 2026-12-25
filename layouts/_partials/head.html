@@ -1,0 +1,47 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- $title := cond .IsHome (printf "%s — %s" site.Title .Title) (printf "%s — %s" .Title site.Title) }}
+{{- if eq .Kind "404" }}{{ $title = printf "%s — %s" (T "notFoundTitle") site.Title }}{{ end }}
+{{- $desc := .Description | default .Summary | default (T "footerDesc") | plainify }}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+{{- if or .Params.noindex (eq .Kind "404") }}
+<meta name="robots" content="noindex">
+{{- else }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{- if .IsTranslated }}
+{{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ cond (eq .Language.Name "sr") "sr-Latn" "en" }}" href="{{ .Permalink }}">
+{{- if eq .Language.Name "sr" }}
+<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+{{- end }}
+{{- end }}
+{{- end }}
+{{- end }}
+<meta property="og:type" content="{{ cond (and .IsPage (eq .Section "insights")) "article" "website" }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:locale" content="{{ cond (eq site.Language.Name "sr") "sr_RS" "en_US" }}">
+<meta property="og:image" content="{{ "images/og-image.png" | absURL }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ "favicon/favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ "favicon/apple-touch-icon.png" | relURL }}">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preload" href="{{ "fonts/inter-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- if eq site.Language.Name "sr" }}
+<link rel="preload" href="{{ "fonts/inter-latin-ext.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- end }}
+{{- $css := slice (resources.Get "css/tokens.css") (resources.Get "css/base.css") (resources.Get "css/components.css") | resources.Concat "css/site.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{- $theme := resources.Get "js/theme.js" | minify | fingerprint }}
+<script src="{{ $theme.RelPermalink }}" integrity="{{ $theme.Data.Integrity }}"></script>
+{{- $js := resources.Get "js/main.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{- with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" title="{{ $title }}" href="{{ .Permalink }}">
+{{- end }}
+{{ partial "schema.html" (dict "page" . "desc" $desc) }}

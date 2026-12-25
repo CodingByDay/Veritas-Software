@@ -1,0 +1,57 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+{{- with .Params.problems }}
+<section class="section">
+  <div class="wrap split">
+    <h2>{{ T "problems" }}</h2>
+    <ul class="rule-list">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+  </div>
+</section>
+{{- end }}
+{{- with .Params.transformations }}
+<section class="section section-dark">
+  <div class="wrap">
+    <h2>{{ T "before" }} → {{ T "after" }}</h2>
+    <ul class="transform">
+      {{- range . }}
+      <li>
+        <p class="from"><span class="meta">{{ T "before" }}</span>{{ .before }}</p>
+        <span class="arrow" aria-hidden="true">→</span>
+        <p class="to"><span class="meta">{{ T "after" }}</span>{{ .after }}</p>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>
+{{- end }}
+{{- with .Params.offerings }}
+<section class="section section-surface">
+  <div class="wrap split">
+    <h2>{{ T "offerings" }}</h2>
+    <ul class="check-list">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+  </div>
+</section>
+{{- end }}
+{{- with .Params.process }}
+<section class="section">
+  <div class="wrap">
+    <h2>{{ T "process" }}</h2>
+    <ol class="steps">{{ range . }}<li><h3>{{ .title }}</h3><p>{{ .text }}</p></li>{{ end }}</ol>
+  </div>
+</section>
+{{- end }}
+{{- with .Content }}
+<section class="section section-surface"><div class="wrap prose">{{ . }}</div></section>
+{{- end }}
+<section class="section">
+  <div class="wrap">
+    <h2>{{ T "otherServices" }}</h2>
+    <ul class="link-list">
+      {{- range where .CurrentSection.RegularPages.ByWeight "RelPermalink" "ne" .RelPermalink }}
+      <li><a href="{{ .RelPermalink }}">{{ .Title }} <span aria-hidden="true">→</span></a></li>
+      {{- end }}
+    </ul>
+  </div>
+</section>
+{{ partial "cta.html" . }}
+{{ end }}

@@ -1,0 +1,40 @@
+{{ define "main" }}
+<div class="page-head grid-bg">
+  <div class="wrap">
+    {{ partial "breadcrumbs.html" . }}
+    <h1>{{ .Title }}</h1>
+    <p class="lead">{{ .Description }}</p>
+  </div>
+</div>
+<section class="section">
+  <div class="wrap case">
+    <article class="prose">
+      {{- if eq .Params.projectType "demo" }}<p class="notice">{{ T "demoNote" }}</p>{{ end }}
+      {{- with .Params.cover }}
+      <figure>{{ partial "cover.html" (dict "page" $) }}{{ if eq $.Params.projectType "demo" }}<figcaption>{{ T "illustration" }}</figcaption>{{ end }}</figure>
+      {{- end }}
+      {{- with .Params.context }}<h2>{{ T "context" }}</h2><p>{{ . }}</p>{{ end }}
+      {{- with .Params.problem }}<h2>{{ T "problem" }}</h2><p>{{ . }}</p>{{ end }}
+      {{- with .Params.solution }}<h2>{{ T "solution" }}</h2><p>{{ . }}</p>{{ end }}
+      {{ .Content }}
+    </article>
+    <aside>
+      <dl>
+        <dt>{{ T "projectType" }}</dt><dd>{{ T (printf "type_%s" .Params.projectType) }}</dd>
+        {{- with .GetTerms "categories" }}
+        <dt>{{ T "category" }}</dt><dd>{{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a> {{ end }}</dd>
+        {{- end }}
+        {{- with .GetTerms "technologies" }}
+        <dt>{{ T "technologies" }}</dt><dd><ul class="tags">{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}</ul></dd>
+        {{- end }}
+        {{- with .Params.services }}
+        <dt>{{ T "relatedServices" }}</dt>
+        <dd><ul>{{ range . }}{{ with site.GetPage (printf "/services/%s" .) }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}{{ end }}</ul></dd>
+        {{- end }}
+      </dl>
+      {{- with .Params.link }}<p><a class="btn btn-ghost" href="{{ . }}" rel="noopener">{{ T "externalLink" }} ↗</a></p>{{ end }}
+    </aside>
+  </div>
+</section>
+{{ partial "cta.html" . }}
+{{ end }}

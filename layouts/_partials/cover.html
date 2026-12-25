@@ -1,0 +1,20 @@
+{{- /* Responsive cover image: raster files become WebP srcset, SVG is served as is. */ -}}
+{{- $page := .page }}
+{{- with $page.Params.cover }}
+  {{- with $page.Resources.GetMatch . }}
+    {{- if eq .MediaType.SubType "svg" }}
+      <img src="{{ .RelPermalink }}" alt="{{ $page.Params.coverAlt }}" width="1200" height="750"{{ if $.lazy }} loading="lazy"{{ end }} decoding="async">
+    {{- else }}
+      {{- $img := . }}
+      {{- $set := slice }}
+      {{- range slice 480 800 1200 1600 }}
+        {{- if gt $img.Width . }}{{ $r := $img.Resize (printf "%dx webp" .) }}{{ $set = $set | append (printf "%s %dw" $r.RelPermalink .) }}{{ end }}
+      {{- end }}
+      {{- $full := $img.Process "webp" }}
+      {{- if lt $img.Width 1600 }}{{ $set = $set | append (printf "%s %dw" $full.RelPermalink $img.Width) }}{{ end }}
+      <img src="{{ $full.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="(min-width: 900px) 560px, 100vw" alt="{{ $page.Params.coverAlt }}" width="{{ $img.Width }}" height="{{ $img.Height }}"{{ if $.lazy }} loading="lazy"{{ end }} decoding="async">
+    {{- end }}
+  {{- else }}
+    {{- errorf "cover %q not found for %s" . $page.Path }}
+  {{- end }}
+{{- end }}

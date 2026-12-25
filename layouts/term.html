@@ -1,0 +1,7 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+<section class="section"><div class="wrap">
+  <h2 class="sr-only">{{ T "projects" }}</h2>
+  <div class="project-grid">{{ range .Pages }}{{ partial "project-card.html" . }}{{ end }}</div>
+</div></section>
+{{ end }}

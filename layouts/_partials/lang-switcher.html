@@ -1,0 +1,9 @@
+<ul class="lang" aria-label="{{ T "langSwitch" }}">
+  {{- $page := . }}
+  {{- range hugo.Sites }}
+  {{- $lang := .Language.Name }}
+  {{- $url := .Home.RelPermalink }}
+  {{- range $page.AllTranslations }}{{ if eq .Language.Name $lang }}{{ $url = .RelPermalink }}{{ end }}{{ end }}
+  <li><a href="{{ $url }}" lang="{{ cond (eq $lang "sr") "sr-Latn" "en" }}" hreflang="{{ cond (eq $lang "sr") "sr-Latn" "en" }}"{{ if eq $lang $page.Language.Name }} aria-current="true"{{ end }}>{{ .Language.Params.short }}<span class="sr-only"> — {{ .Language.Label }}</span></a></li>
+  {{- end }}
+</ul>

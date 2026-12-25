@@ -1,0 +1,8 @@
+public/
+resources/_gen/
+.hugo_build.lock
+.netlify/
+.env
+*.log
+.DS_Store
+Thumbs.db

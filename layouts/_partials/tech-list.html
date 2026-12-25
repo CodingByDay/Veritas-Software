@@ -1,0 +1,9 @@
+{{- $l := site.Language.Name }}
+<div class="tech">
+  {{- range hugo.Data.technologies }}
+  <div>
+    <h3>{{ index .title $l }}</h3>
+    <ul>{{ range index .items $l }}<li>{{ . }}</li>{{ end }}</ul>
+  </div>
+  {{- end }}
+</div>
