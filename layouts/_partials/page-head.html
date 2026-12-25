@@ -1,7 +1,24 @@
+{{- $isService := and .IsPage (eq .Section "services") }}
 <div class="page-head grid-bg">
-  <div class="wrap">
-    {{ partial "breadcrumbs.html" . }}
-    <h1>{{ .Title }}</h1>
-    {{- with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
+  <div class="wrap{{ if $isService }} head-split{{ end }}">
+    <div>
+      {{ partial "breadcrumbs.html" . }}
+      <h1>{{ .Title }}</h1>
+      {{- with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
+      {{- if $isService }}
+      <div class="actions"><a class="btn btn-primary" href="{{ (site.GetPage "/contact").RelPermalink }}?service={{ .Params.formValue }}">{{ T "cta" }} <span aria-hidden="true">→</span></a></div>
+      {{- end }}
+    </div>
+    {{- if $isService }}
+    {{- if eq .Params.icon "box" }}
+    {{ partial "hero-visual.html" . }}
+    {{- else if eq .Params.icon "code" }}
+    <div class="head-art">{{ partial "tile-art.html" "code" }}</div>
+    {{- else if eq .Params.icon "chart" }}
+    <div class="head-art">{{ partial "tile-art.html" "chart" }}</div>
+    {{- else }}
+    <div class="head-icon">{{ partial "icon.html" .Params.icon }}</div>
+    {{- end }}
+    {{- end }}
   </div>
 </div>

@@ -1,19 +1,19 @@
 {{ define "main" }}
 {{ partial "page-head.html" . }}
-<section class="section"><div class="wrap prose">{{ .Content }}</div></section>
+<section class="section"><div class="wrap narrow"><div class="note prose">{{ .Content }}</div></div></section>
 {{- with .Params.approach }}
-<section class="section section-dark">
+<section class="section night">
   <div class="wrap">
-    <h2>{{ .title }}</h2>
-    <ul class="feature-grid">{{ range .items }}<li><h3>{{ .title }}</h3><p>{{ .text }}</p></li>{{ end }}</ul>
+    {{ partial "section-head.html" (dict "title" .title) }}
+    <ul class="why">{{ range .items }}<li><h3>{{ .title }}</h3><p>{{ .text }}</p></li>{{ end }}</ul>
   </div>
 </section>
 {{- end }}
 {{- with .Params.expertise }}
 <section class="section">
-  <div class="wrap split">
-    <h2>{{ .title }}</h2>
-    <ul class="check-list">{{ range .items }}<li>{{ . }}</li>{{ end }}</ul>
+  <div class="wrap">
+    {{ partial "section-head.html" (dict "title" .title) }}
+    <ul class="offer">{{ range .items }}<li>{{ . }}</li>{{ end }}</ul>
   </div>
 </section>
 {{- end }}
@@ -39,8 +39,8 @@
 {{- with .Params.values }}
 <section class="section">
   <div class="wrap">
-    <h2>{{ .title }}</h2>
-    <ul class="value-grid">{{ range .items }}<li>{{ . }}</li>{{ end }}</ul>
+    {{ partial "section-head.html" (dict "title" .title) }}
+    <ul class="values">{{ range .items }}<li>{{ . }}</li>{{ end }}</ul>
   </div>
 </section>
 {{- end }}

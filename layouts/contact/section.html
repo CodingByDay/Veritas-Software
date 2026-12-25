@@ -2,11 +2,11 @@
 {{ partial "page-head.html" . }}
 <section class="section">
   <div class="wrap contact">
-    <div>
+    <div class="card form-card">
       <h2>{{ T "formTitle" }}</h2>
       {{ partial "contact-form.html" . }}
     </div>
-    <aside class="card">
+    <aside class="card info-card">
       <h2>{{ site.Params.company.name }}</h2>
       <dl>
         <dt>{{ T "email" }}</dt><dd>{{ partial "email.html" . }}</dd>

@@ -36,9 +36,9 @@
 
   var service = new URLSearchParams(location.search).get('service');
   var select = form.elements.service;
-  if (service && Array.prototype.some.call(select.options, function (o) { return o.value === service; })) {
-    select.value = service;
-  }
+  Array.prototype.forEach.call(select.options, function (o) {
+    if (service && o.getAttribute('data-key') === service) select.value = o.value;
+  });
 
   var fields = Array.prototype.slice.call(form.querySelectorAll('[required]'));
   var button = form.querySelector('[type="submit"]');
@@ -80,6 +80,7 @@
       return;
     }
     busy = true;
+    form.elements.subject.value = 'Novi upit: ' + select.value + ' (' + form.elements.name.value.trim() + ')';
     var label = button.textContent;
     button.disabled = true;
     button.textContent = live.textContent = form.dataset.sending;

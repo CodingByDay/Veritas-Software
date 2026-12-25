@@ -2,16 +2,16 @@
 {{ partial "page-head.html" . }}
 {{- with .Params.problems }}
 <section class="section">
-  <div class="wrap split">
-    <h2>{{ T "problems" }}</h2>
-    <ul class="rule-list">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+  <div class="wrap">
+    {{ partial "section-head.html" (dict "title" (T "problems")) }}
+    <ul class="pains">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
   </div>
 </section>
 {{- end }}
 {{- with .Params.transformations }}
-<section class="section section-dark">
+<section class="section night">
   <div class="wrap">
-    <h2>{{ T "before" }} → {{ T "after" }}</h2>
+    {{ partial "section-head.html" (dict "title" (printf "%s → %s" (T "before") (T "after"))) }}
     <ul class="transform">
       {{- range . }}
       <li>
@@ -26,29 +26,29 @@
 {{- end }}
 {{- with .Params.offerings }}
 <section class="section section-surface">
-  <div class="wrap split">
-    <h2>{{ T "offerings" }}</h2>
-    <ul class="check-list">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+  <div class="wrap">
+    {{ partial "section-head.html" (dict "title" (T "offerings")) }}
+    <ul class="offer">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
   </div>
 </section>
 {{- end }}
 {{- with .Params.process }}
 <section class="section">
   <div class="wrap">
-    <h2>{{ T "process" }}</h2>
-    <ol class="steps">{{ range . }}<li><h3>{{ .title }}</h3><p>{{ .text }}</p></li>{{ end }}</ol>
+    {{ partial "section-head.html" (dict "title" (T "process")) }}
+    <ol class="track">{{ range . }}<li><h3>{{ .title }}</h3><p>{{ .text }}</p></li>{{ end }}</ol>
   </div>
 </section>
 {{- end }}
 {{- with .Content }}
-<section class="section section-surface"><div class="wrap prose">{{ . }}</div></section>
+<section class="section note-section"><div class="wrap narrow"><div class="note prose">{{ . }}</div></div></section>
 {{- end }}
-<section class="section">
+<section class="section section-surface">
   <div class="wrap">
-    <h2>{{ T "otherServices" }}</h2>
-    <ul class="link-list">
+    {{ partial "section-head.html" (dict "title" (T "otherServices")) }}
+    <ul class="chips">
       {{- range where .CurrentSection.RegularPages.ByWeight "RelPermalink" "ne" .RelPermalink }}
-      <li><a href="{{ .RelPermalink }}">{{ .Title }} <span aria-hidden="true">→</span></a></li>
+      <li><a href="{{ .RelPermalink }}">{{ partial "icon.html" .Params.icon }}<span>{{ .Title }}</span></a></li>
       {{- end }}
     </ul>
   </div>
