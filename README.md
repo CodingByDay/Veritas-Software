@@ -65,7 +65,8 @@ validity). Empty values show a visible placeholder or are hidden.
 
 1. Push the repository to GitHub.
 2. Netlify → **Add new site → Import an existing project** → select the repository. Settings come from `netlify.toml`.
-3. **Forms → Enable form detection**, then trigger a new deploy (forms are detected at deploy time).
+3. Form detection is turned on in `netlify.toml` (`ignore_html_forms = false`). Forms are registered at deploy time, so a
+   new or changed form only accepts submissions after a deploy.
 
 ## Contact form
 
